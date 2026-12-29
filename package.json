@@ -1,0 +1,1 @@
+{ "type": "module", "private": true, "scripts": { "test": "node --test", "fetch": "node tools/fetch-docs.js", "start": "python -m http.server 8137" } }

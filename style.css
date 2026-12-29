@@ -1,0 +1,113 @@
+/* PHP documentation page. Colours and fonts follow php.net. */
+
+/* 1. tokens */
+:root {
+    --dark-grey: #333;
+    --dark-blue: #4f5b93;
+    --medium-blue: #7a86b8;
+    --light-blue: #e2e4ef;
+    --dark-magenta: #793862;
+    --medium-magenta: #ae508d;
+    --light-magenta: #cf82b1;
+    --content: #f2f2f2;
+    --card: #fff;
+    --line: #d9d9d9;
+    --muted: #555;
+    --support-active: #99cc99;
+    --support-security: #ff9933;
+    --sans: "Fira Sans", "Source Sans Pro", ui-sans-serif, system-ui, sans-serif;
+    --mono: "Fira Mono", "Source Code Pro", ui-monospace, monospace;
+    --nav-width: 18rem;
+    --bar-height: 3.25rem;
+}
+
+/* 2. base */
+* { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--bar-height) + 0.5rem); }
+body { margin: 0; min-width: 20rem; background: var(--content); color: var(--dark-grey); font: 1rem/1.5 var(--sans); }
+a { color: var(--dark-blue); }
+a:hover { color: var(--medium-magenta); }
+:focus-visible { outline: 2px solid var(--light-magenta); outline-offset: 2px; }
+
+/* 3. top bar, back button */
+.topbar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; height: var(--bar-height); padding: 0 1rem; background: var(--dark-blue); box-shadow: 0 2px 4px rgb(0 0 0 / 20%); }
+.back, .menu-button { padding: 0.35rem 0.9rem; border: 1px solid var(--light-blue); border-radius: 0.25rem; background: transparent; color: #fff; font: inherit; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.back:hover, .menu-button:hover { background: var(--dark-grey); color: #fff; }
+.menu-button { display: none; }
+
+/* 4. sidebar */
+.navbar { position: fixed; top: var(--bar-height); bottom: 0; left: 0; width: var(--nav-width); overflow-y: auto; background: var(--light-blue); border-right: 1px solid var(--medium-blue); }
+.navbar__heading { margin: 0; padding: 1rem; border-bottom: 0.25rem solid var(--medium-blue); font-size: 1.35rem; font-weight: 500; }
+.navbar__list { margin: 0; padding: 0; list-style: none; }
+.nav-link { display: block; padding: 0.5rem 1rem; border-left: 0.25rem solid transparent; color: var(--dark-grey); text-decoration: none; }
+.nav-link:hover, .nav-link[aria-current] { border-left-color: var(--dark-magenta); background: var(--card); }
+
+.navbar__about { border-top: 1px solid var(--medium-blue); }
+
+/* 5. text */
+.main { margin-left: var(--nav-width); padding: 1rem clamp(1rem, 4vw, 3rem) 4rem; }
+.main-section { max-width: 48rem; }
+.main--single { margin: 0 auto; max-width: 54rem; }
+h2, h3 { font-weight: 500; line-height: 1.25; }
+h2 { margin: 2rem 0 0.75rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--line); color: var(--dark-magenta); }
+h3 { margin: 1.5rem 0 0.5rem; }
+code, .code { font-family: var(--mono); font-size: 0.875rem; }
+.code { overflow-x: auto; padding: 0.75rem 1rem; border: 1px solid var(--line); border-radius: 0.25rem; background: var(--card); line-height: 1.5rem; }
+.inline-code { overflow-wrap: anywhere; }
+/* The colours of the manual's own code examples. */
+.tok-comment { color: var(--dark-blue); }
+.tok-string { color: #d00; }
+.tok-tag, .tok-variable, .tok-call { color: #00b; }
+.tok-keyword { color: #070; }
+.tok-number { color: #00b; }
+.note { margin: 1rem 0; padding: 0.25rem 1rem; border: 1px solid var(--medium-blue); border-radius: 0.25rem; background: var(--light-blue); }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { background: var(--light-blue); }
+th, td { padding: 0.35rem 0.6rem; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+
+.footnote { margin-top: 1.25rem; padding-top: 0.5rem; border-top: 1px solid var(--medium-blue); color: var(--muted); font-size: 0.8125rem; overflow-wrap: anywhere; }
+sup { font-size: 0.65em; }
+h2 sup { margin-left: 0.15rem; }
+
+/* 6. graphs */
+.chart { margin: 1.5rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: 0.25rem; background: var(--card); }
+.chart figcaption { display: flex; flex-direction: column; margin-bottom: 0.75rem; }
+.chart__source, .chart details, .legend { color: var(--muted); font-size: 0.875rem; }
+.chart details { margin-top: 0.75rem; }
+.bar { display: grid; grid-template-columns: 7rem 1fr; align-items: center; gap: 0.5rem; padding: 0.2rem 0; }
+.bar__label, .bar__value { font-size: 0.875rem; }
+.bar__track { display: flex; align-items: center; gap: 0.4rem; border-left: 1px solid var(--muted); }
+.bar__fill { width: calc((100% - 3.5rem) * var(--size)); min-width: 2px; height: 1.1rem; border-radius: 0 4px 4px 0; background: var(--dark-blue); }
+.bar:hover .bar__fill { filter: brightness(1.25); }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.4rem; }
+.key { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; vertical-align: -0.1rem; }
+.legend { column-gap: 1rem; }
+.legend > span { white-space: nowrap; }
+.key--active { background: var(--support-active); }
+.key--security { background: var(--support-security); }
+.key--today { width: 2px; background: var(--dark-blue); }
+.timeline__row { display: grid; grid-template-columns: 8.5rem 1fr; align-items: center; gap: 0.5rem; padding: 0.3rem 0; }
+.timeline__label { font-size: 0.875rem; line-height: 1.25; }
+.timeline__label small { display: block; color: var(--muted); }
+.timeline__track, .timeline__axis { position: relative; height: 1.1rem; }
+.timeline__span { position: absolute; top: 0; bottom: 0; }
+.timeline__span--active { background: var(--support-active); border-right: 2px solid var(--card); }
+.timeline__span--security { background: var(--support-security); border-radius: 0 4px 4px 0; }
+.timeline__axis { color: var(--muted); font-size: 0.75rem; }
+.timeline__axis > span { position: absolute; top: 0; transform: translateX(-50%); }
+.timeline__today { position: absolute; top: -0.6rem; bottom: -0.6rem; width: 2px; background: var(--dark-blue); }
+
+/* 7. small screens */
+@media (max-width: 60rem) {
+    .menu-button { display: block; }
+    .navbar { display: none; width: 100%; }
+    .menu-open .navbar { display: block; z-index: 1; }
+    .main { margin-left: 0; }
+}
+
+@media (max-width: 30rem) {
+    .bar { grid-template-columns: 5.5rem 1fr; }
+    .timeline__row { grid-template-columns: 6rem 1fr; }
+    .timeline__axis > span:nth-child(even) { display: none; }
+}

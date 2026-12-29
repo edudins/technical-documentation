@@ -1,0 +1,47 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { render, inline, slug } from '../js/markdown.js';
+import { highlightPhp } from '../js/highlight.js';
+import { renderChart, supportStatus } from '../js/charts.js';
+
+const content = new URL('../content/', import.meta.url);
+
+test('text from a content file cannot inject HTML', () => {
+    assert.equal(inline('<img onerror=x>'), '&lt;img onerror=x&gt;');
+    assert.equal(inline('[a](javascript:alert)'), '[a](javascript:alert)');
+    assert.match(inline('`<?php`'), />&lt;\?php</);
+});
+
+test('blocks become elements', () => {
+    assert.equal(slug('What is PHP?'), 'what-is-php');
+    assert.equal(render('## A b\n\n- one\n  more\n- two'), '<h2 id="a-b">A b</h2>\n<ul><li>one more</li><li>two</li></ul>');
+    assert.match(render('> **Note.** text'), /<aside class="note"><p><strong>Note\.<\/strong> text/);
+    assert.match(render('| A |\n|---|\n| 1 |'), /<th>A<\/th>.*<td>1<\/td>/);
+    assert.equal(render('#not a heading'), '<p>#not a heading</p>');
+});
+
+test('highlighting keeps the code unchanged', () => {
+    const code = '<?php echo "<p>$a</p>"; // done';
+    const text = highlightPhp(code).replace(/<[^>]+>/g, '')
+        .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+    assert.equal(text, code);
+});
+
+test('support status follows the date', () => {
+    const row = ['8.2', '2022-12-08', '2024-12-31', '2026-12-31'];
+    const on = (iso) => supportStatus(row, Date.parse(`${iso}T12:00:00Z`));
+    assert.equal(on('2024-12-31'), 'Active support');
+    assert.equal(on('2026-12-31'), 'Security fixes only');
+    assert.equal(on('2027-01-01'), 'End of life');
+});
+
+test('every content file renders, starting with a unique heading', () => {
+    const main = readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
+    const ids = readdirSync(content).map((file) => {
+        assert.ok(main.includes(`'${file.replace('.md', '')}'`), `${file} is not listed in main.js`);
+        const html = render(readFileSync(new URL(file, content), 'utf8'), renderChart);
+        return html.match(/^<h2 id="([^"]+)"/)[1];
+    });
+    assert.equal(new Set(ids).size, ids.length);
+});
