@@ -1,4 +1,4 @@
-// Turns a PHP example into an editor with a Run button and an output window under it.
+// Turns a PHP example into an editor with a Run button, and an output window under it once run.
 // Until it is used, the code looks as it did before.
 import { highlightPhp } from './highlight.js';
 import { runPhp } from './runner.js';
@@ -17,8 +17,6 @@ const button = (label, onClick) => {
     node.addEventListener('click', onClick);
     return node;
 };
-
-const IDLE = 'Press Run to see what this code prints.';
 
 function playground(pre) {
     const original = pre.querySelector('code').textContent;
@@ -40,7 +38,7 @@ function playground(pre) {
     const terminal = element('div', 'terminal');
     terminal.hidden = true;
     const status = element('span', 'terminal__status', 'Output');
-    const output = element('pre', 'terminal__output', IDLE);
+    const output = element('pre', 'terminal__output');
     output.setAttribute('aria-live', 'polite');
     terminal.append(status, output);
 
@@ -82,8 +80,7 @@ function playground(pre) {
         current?.stop();
         current = undefined;
         show(code);
-        status.textContent = 'Output';
-        output.textContent = IDLE;
+        terminal.hidden = true;
         stopButton.hidden = true;
     };
 
@@ -93,7 +90,6 @@ function playground(pre) {
     const choose = (chosen, code) => {
         for (const other of choices.querySelectorAll('button')) other.setAttribute('aria-pressed', String(other === chosen));
         load(code);
-        terminal.hidden = false;
     };
     for (const [title, code] of [['Original', original], ...variants]) {
         const choice = button(title, () => choose(choice, code));
@@ -112,13 +108,10 @@ function playground(pre) {
     const bar = element('div', 'play__bar');
     bar.append(button('▶ Run', run), stopButton, button('Reset', () => {
         load(original);
-        terminal.hidden = true;
         for (const [i, choice] of choices.querySelectorAll('button').entries()) choice.setAttribute('aria-pressed', String(i === 0));
     }));
     if (variants.length) bar.append(examplesButton);
 
-    // The output window appears as soon as the visitor works with the code.
-    input.addEventListener('focus', () => { terminal.hidden = false; });
     input.addEventListener('input', () => { colours.innerHTML = `${highlightPhp(input.value)}\n`; });
     let leaving = false;
     input.addEventListener('keydown', (event) => {
