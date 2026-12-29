@@ -18,6 +18,8 @@ const button = (label, onClick) => {
     return node;
 };
 
+const IDLE = 'Press Run to see what this code prints.';
+
 function playground(pre) {
     const original = pre.querySelector('code').textContent;
     const box = element('div', 'play');
@@ -38,7 +40,7 @@ function playground(pre) {
     const terminal = element('div', 'terminal');
     terminal.hidden = true;
     const status = element('span', 'terminal__status', 'Output');
-    const output = element('pre', 'terminal__output', 'Press Run to see what this code prints.');
+    const output = element('pre', 'terminal__output', IDLE);
     output.setAttribute('aria-live', 'polite');
     terminal.append(status, output);
 
@@ -75,13 +77,23 @@ function playground(pre) {
         stopButton.hidden = true;
     }
 
+    // Stops any run and shows `code`, ready for the visitor to read and run.
+    const load = (code) => {
+        current?.stop();
+        current = undefined;
+        show(code);
+        status.textContent = 'Output';
+        output.textContent = IDLE;
+        stopButton.hidden = true;
+    };
+
     const choices = element('div', 'play__examples');
     choices.hidden = true;
     const variants = examplesFor(original);
     const choose = (chosen, code) => {
         for (const other of choices.querySelectorAll('button')) other.setAttribute('aria-pressed', String(other === chosen));
-        show(code);
-        run();
+        load(code);
+        terminal.hidden = false;
     };
     for (const [title, code] of [['Original', original], ...variants]) {
         const choice = button(title, () => choose(choice, code));
@@ -99,11 +111,8 @@ function playground(pre) {
 
     const bar = element('div', 'play__bar');
     bar.append(button('▶ Run', run), stopButton, button('Reset', () => {
-        current?.stop();
-        current = undefined;
-        show(original);
+        load(original);
         terminal.hidden = true;
-        stopButton.hidden = true;
         for (const [i, choice] of choices.querySelectorAll('button').entries()) choice.setAttribute('aria-pressed', String(i === 0));
     }));
     if (variants.length) bar.append(examplesButton);
