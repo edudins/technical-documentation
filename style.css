@@ -65,6 +65,8 @@ a:hover { color: var(--medium-magenta); }
 .main { margin-left: var(--nav-width); padding: 1rem clamp(1rem, 4vw, 3rem) 4rem; }
 .main-section { max-width: 48rem; }
 .main--single { margin: 0 auto; max-width: 54rem; }
+/* Hyphenation keeps the gaps between justified words small. Footnotes hold long addresses, so they stay left. */
+.main-section p:not(.footnote, .legend) { text-align: justify; hyphens: auto; }
 h2, h3 { font-weight: 500; line-height: 1.25; }
 h2 { margin: 2rem 0 0.75rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--line); color: var(--dark-magenta); }
 h3 { margin: 1.5rem 0 0.5rem; }
