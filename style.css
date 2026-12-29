@@ -34,11 +34,12 @@ a:hover { color: var(--medium-magenta); }
 .back, .menu-button { padding: 0.35rem 0.9rem; border: 1px solid var(--light-blue); background: transparent; color: #fff; font: inherit; text-decoration: none; white-space: nowrap; cursor: pointer; }
 .back:hover, .menu-button:hover { background: var(--dark-grey); color: #fff; }
 .menu-button { display: none; }
-.search-button { display: flex; align-items: center; gap: 0.4rem; margin-left: auto; padding: 0.35rem 0.7rem; border: 1px solid var(--light-blue); background: transparent; color: #fff; font: inherit; white-space: nowrap; cursor: pointer; }
+.search-button { position: relative; display: flex; align-items: center; gap: 0.4rem; margin-left: auto; padding: 0.35rem 0.7rem; border: 1px solid var(--light-blue); background: transparent; color: #fff; font: inherit; white-space: nowrap; cursor: pointer; }
 .search-button[hidden] { display: none; }
 .search-button:hover { background: var(--dark-grey); }
 .search-button svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.search-button kbd { color: #d5d5d5; font: 0.875rem/1 var(--sans); }
+.search-button::after { content: attr(data-tooltip) / ""; position: absolute; top: calc(100% + 0.5rem); right: 0; padding: 0.3rem 0.6rem; background: var(--dark-grey); color: #fff; font-size: 0.8125rem; visibility: hidden; pointer-events: none; }
+.search-button:hover::after, .search-button:focus-visible::after { visibility: visible; }
 .logo { display: flex; }
 .logo img { width: 4rem; height: auto; }
 
@@ -162,7 +163,7 @@ h2 sup { margin-left: 0.15rem; }
     .navbar { display: none; width: 100%; }
     .menu-open .navbar { display: block; z-index: 1; }
     .main { margin-left: 0; }
-    .search-button kbd, .search-button__label { display: none; }
+    .search-button__label { display: none; }
 }
 
 @media (max-width: 30rem) {
