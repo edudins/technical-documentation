@@ -38,7 +38,7 @@ a:hover { color: var(--medium-magenta); }
 .search-button[hidden] { display: none; }
 .search-button:hover { background: var(--dark-grey); }
 .search-button svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.search-button kbd { padding: 0 0.3rem; border: 1px solid var(--light-blue); border-radius: 0.2rem; font: 0.75rem var(--mono); }
+.search-button kbd { color: #d5d5d5; font: 0.875rem/1 var(--sans); }
 .logo { display: flex; }
 .logo img { width: 4rem; height: auto; }
 
