@@ -3,7 +3,8 @@ import { renderChart } from './charts.js';
 
 // The sections, in page order: one file each in content/.
 const SECTIONS = [
-    'what-is-php', 'what-can-php-do', 'first-page', 'types', 'new-in-8-6',
+    'what-is-php', 'what-can-php-do', 'first-page', 'types',
+    'compared', 'features', 'internals', 'new-in-8-6',
     'releases', 'usage', 'authors', 'copyright', 'reference',
 ];
 

@@ -82,6 +82,12 @@ function blocks(node, base) {
         } else if (child.tag === 'ul' || child.tag === 'ol') {
             out.push(child.children.filter((li) => li.tag === 'li')
                 .map((li) => `- ${blocks(li, base).join(' ')}`).join('\n'));
+        } else if (child.tag === 'table') {
+            const rows = [...walk(child)].filter((n) => n.tag === 'tr').map((tr) =>
+                `| ${tr.children.filter((c) => c.tag === 'td' || c.tag === 'th')
+                    .map((c) => blocks(c, base).join(' ').replaceAll('|', '/')).join(' | ')} |`);
+            const columns = rows[0].split('|').length - 2;
+            out.push([rows[0], `|${'---|'.repeat(columns)}`, ...rows.slice(1)].join('\n'));
         } else if (child.tag === 'blockquote') {
             out.push(blocks(child, base).join('\n\n').replace(/^/gm, '> '));
         } else if (/^h\d$/.test(child.tag)) {
@@ -108,8 +114,8 @@ const need = (node, what) => {
 
 function write(name, title, url, parts, from) {
     if (!parts.length) throw new Error(`${name}: no text found`);
-    const source = `Source: ${from}. Copied word for word from <${url}> on ${TODAY}.`
-        .replace(`<${url}>`, `[${url.replace('https://www.', '')}](${url})`);
+    const links = [url].flat().map((u) => `[${u.replace('https://www.', '')}](${u})`).join(', ');
+    const source = `Source: ${from}. Copied word for word from ${links} on ${TODAY}.`;
     writeFileSync(new URL(`../content/${name}.md`, import.meta.url), `## ${title}\n\n${parts.join('\n\n')}\n\n${source}\n`);
     console.log(name, parts.length, 'blocks');
 }
@@ -149,6 +155,55 @@ async function authors() {
     write('authors', 'PHP Documentation', url, [rows.join('\n')], 'PHP website, PHP Credits');
 }
 
+// A section made of passages from several pages. Each passage keeps the manual's own title.
+// `picks` are [opening words, number of blocks]; without them the whole element is taken.
+async function collection(name, title, passages) {
+    const parts = [];
+    const urls = [];
+    for (const [file, id, picks, counterparts] of passages) {
+        const url = `${MANUAL}${file}.php`;
+        const response = await page(url);
+        const element = need(byId(response, id), `#${id}`);
+        const heading = find(element, (n) => /^h[1-4]$/.test(n.tag)) ?? find(response, (n) => /^h[1-4]$/.test(n.tag));
+        const all = blocks(element, url).filter((block) => !block.startsWith('### '));
+        const chosen = picks?.flatMap(([words, count = 1]) => {
+            const from = all.findIndex((block) => block.includes(words));
+            if (from < 0) throw new Error(`Not found in #${id}: ${words}`);
+            return all.slice(from, from + count);
+        }) ?? all;
+        parts.push(`### ${squash(textOf(need(heading, `a title for #${id}`)))}`, ...chosen);
+        // Links only: the other languages' documentation is not copied.
+        if (counterparts) parts.push(`Compare: ${counterparts}`);
+        urls.push(`${url}#${id}`);
+    }
+    write(name, title, urls, parts, `PHP Manual, ${LICENCE}`);
+}
+
+await collection('compared', 'PHP and Other Languages', [
+    ['migration80.incompatible', 'migration80.incompatible.core.string-number-comparision', null,
+        '[ECMAScript: IsLooselyEqual](https://tc39.es/ecma262/multipage/abstract-operations.html#sec-islooselyequal), [Python: Comparisons](https://docs.python.org/3/library/stdtypes.html#comparisons)'],
+    ['language.variables.scope', 'language.variables.scope', [['The scope of a variable'], ['Any variable created inside', 3]],
+        '[Python: Resolution of names](https://docs.python.org/3/reference/executionmodel.html#resolution-of-names)'],
+    ['language.types.array', 'language.types.array', [['actually an ordered map']],
+        '[Python: Mapping types](https://docs.python.org/3/library/stdtypes.html#typesmapping)'],
+    ['language.oop5.overloading', 'language.oop5.overloading', [['Overloading in PHP provides'], ["PHP's interpretation of overloading"]],
+        '[Java: Defining methods](https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html)'],
+    ['language.references.whatare', 'language.references.whatare', [['are not like C pointers']]],
+]);
+await collection('internals', 'History and Internals', [
+    ['history.php', 'history.phpfi', [['successor to a product named PHP/FI', 3]]],
+    ['history.php', 'history.php6'],
+    ['features.gc.collecting-cycles', 'features.gc.collecting-cycles', [['Traditionally, reference counting']]],
+    ['book.ffi', 'intro.ffi', [['This extension allows', 3]]],
+    ['features.commandline.webserver', 'features.commandline.webserver', [['**Warning**', 4]]],
+]);
+await collection('features', 'Language Features', [
+    ['language.operators.functional', 'example-2'],
+    ['language.oop5.property-hooks', 'language.oop5.property-hooks.virtual', [['Virtual properties are properties'], ['**Example #6', 2]]],
+    ['language.fibers', 'language.fibers.overview', [['Fibers represent full-stack', 4]]],
+    ['language.generators.syntax', 'control-structures.yield.associative'],
+    ['functions.first_class_callable_syntax', 'example-1'],
+]);
 await manual('what-is-php', 'What is PHP?', 'introduction', 'intro-whatis');
 await manual('what-can-php-do', 'What can PHP do?', 'introduction', 'intro-whatcando');
 await manual('first-page', 'Your first PHP-enabled page', 'tutorial.firstpage', 'tutorial.firstpage');
