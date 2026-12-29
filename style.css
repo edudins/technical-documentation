@@ -97,7 +97,7 @@ h2 sup { margin-left: 0.15rem; }
 .play__input::selection { background: rgb(122 134 184 / 35%); }
 .play__scroller:focus-within { border-color: var(--dark-blue); }
 .play__bar, .play__examples { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0; }
-.play__button { padding: 0.2rem 0.7rem; border: 1px solid var(--medium-blue); border-radius: 0.25rem; background: var(--card); color: var(--dark-blue); font: inherit; font-size: 0.8125rem; cursor: pointer; }
+.play__button { padding: 0.2rem 0.7rem; border: 1px solid var(--medium-blue); border-radius: 0; background: var(--card); color: var(--dark-blue); font: inherit; font-size: 0.8125rem; cursor: pointer; }
 .play__button:hover, .play__button[aria-pressed="true"] { background: var(--dark-blue); color: #fff; }
 .play__note { flex-basis: 100%; margin: 0; color: var(--muted); font-size: 0.75rem; }
 .terminal { border-radius: 0.25rem; background: #222; color: #ddd; }
