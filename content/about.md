@@ -26,7 +26,8 @@ playground examples are the exception: they are code written with AI.
 
 The examples run on the [PHP](https://www.php.net/) build that php.net uses for its own "Run code"
 buttons, under the
-[PHP License](https://www.php.net/license/) ([full notice](https://www.dudins.lv/technical-documentation/vendor/php-wasm/LICENSE.txt)). Your code stays on your computer.
+[PHP License](https://www.php.net/license/) ([full notice](https://www.dudins.lv/technical-documentation/vendor/php-wasm/LICENSE.txt)). Your code runs in your
+own browser, in a sandbox with no network access and no access to this site's data.
 
 ### PHP logo
 

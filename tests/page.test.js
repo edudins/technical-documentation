@@ -64,3 +64,13 @@ test('every PHP snippet has its own playground examples', () => {
     for (const entry of EXAMPLES) assert.equal(snippets.filter((s) => s.includes(entry.for)).length, 1, entry.for);
     for (const code of snippets) assert.ok(examplesFor(code).length, code.slice(0, 60));
 });
+
+test('PHP only runs in a sandbox with no origin and no network', () => {
+    const runner = readFileSync(new URL('../js/runner.js', import.meta.url), 'utf8');
+    const frame = readFileSync(new URL('../sandbox.html', import.meta.url), 'utf8');
+    assert.match(runner, /setAttribute\('sandbox', 'allow-scripts'\)/);
+    assert.match(frame, /default-src 'none';/);
+    assert.doesNotMatch(frame, /connect-src/);
+    assert.match(frame, /self\.origin === 'null'/);
+    for (const name of ['fetch', 'WebSocket', 'indexedDB']) assert.ok(frame.includes(`'${name}'`), name);
+});

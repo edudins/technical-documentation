@@ -7,7 +7,8 @@
 | Order of sections, a new section | `js/main.js` (`SECTIONS`) |
 | Graph data | ```` ```chart-bars ```` / ```` ```chart-support ```` blocks in `content/usage.md`; support dates come from `npm run fetch` |
 | Graph drawing | `js/charts.js` |
-| Editor, Run button, output window | `js/playground.js`, `js/runner.js`, `js/php-worker.js` |
+| Editor, Run button, output window | `js/playground.js`, `js/runner.js` |
+| Sandbox the PHP runs in (frame, worker, network block) | `sandbox.html` |
 | Playground examples | `js/examples.js` |
 | PHP runtime (copied from php.net) | `vendor/php-wasm/` |
 | Markdown features | `js/markdown.js` |

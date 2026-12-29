@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <!-- No network and nothing from outside: PHP gets its files from the page that frames this. -->
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'unsafe-inline' blob: 'wasm-unsafe-eval'; worker-src blob:">
+    <title>PHP sandbox</title>
+</head>
+
+<body>
+    <script>
+        // Visitors' PHP runs here: in a worker, inside a frame with sandbox="allow-scripts".
+        // That frame has no origin, so it cannot reach the site's storage, cookies or pages.
+
+        // This function is not called here. Its text becomes the start of the worker's code, so that
+        // the lock below is on before any of the runtime's code runs.
+        function workerMain() {
+            const MAX_LINES = 5000;
+            // A second lock besides the policy above: take away every way out before PHP starts.
+            for (const name of ['fetch', 'XMLHttpRequest', 'WebSocket', 'WebSocketStream', 'WebTransport',
+                'EventSource', 'BroadcastChannel', 'indexedDB', 'caches', 'Worker', 'importScripts']) {
+                Object.defineProperty(self, name, { value: undefined, writable: false, configurable: false });
+            }
+
+            onmessage = async ({ data: { wasm, code } }) => {
+                let lines = 0;
+                let running = false;
+                const print = (line) => {
+                    if (running && lines++ < MAX_LINES) postMessage({ line });
+                };
+                try {
+                    const php = await createPhpModule({
+                        // The binary arrives ready-made, so there is nothing to look for.
+                        locateFile: (path) => path,
+                        print,
+                        printErr: print,
+                        instantiateWasm(imports, done) {
+                            WebAssembly.instantiate(wasm, imports).then((instance) => done(instance, wasm));
+                            return {};
+                        },
+                    });
+                    const version = php.ccall('phpw_exec', 'string', ['string'], ['phpversion();']);
+                    running = true;
+                    php.ccall('phpw_run', null, ['string'], [`?>${code}`]);
+                    postMessage({ done: true, version });
+                } catch (error) {
+                    postMessage({ failed: String(error) });
+                }
+            };
+        }
+
+        // Only as a sandboxed frame. Opened or framed any other way, this page does nothing.
+        if (self.origin === 'null' && parent !== self) {
+            const workers = new Map();
+            let wasm;
+            let script;
+
+            const stop = (id) => {
+                workers.get(id)?.terminate();
+                workers.delete(id);
+            };
+
+            const run = async (id, code) => {
+                const reply = (message) => parent.postMessage({ id, ...message }, '*');
+                const worker = new Worker(script);
+                workers.set(id, worker);
+                worker.onmessage = ({ data }) => {
+                    reply(data);
+                    if (data.line === undefined) stop(id);
+                };
+                worker.onerror = (event) => {
+                    reply({ failed: event.message || 'PHP could not be started.' });
+                    stop(id);
+                };
+                worker.postMessage({ wasm: await wasm, code });
+            };
+
+            addEventListener('message', ({ source, data }) => {
+                if (source !== parent) return;
+                if (data.type === 'runtime') {
+                    wasm = WebAssembly.compile(data.wasm);
+                    // A frame without an origin cannot run module workers, so make the loader a plain script.
+                    const glue = data.glue.replace(/export default \w+;\s*$/, '')
+                        .replaceAll('import.meta.url', 'self.location.href');
+                    const source = `(${workerMain})();\n${glue}`;
+                    script = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
+                } else if (data.type === 'run') run(data.id, data.code);
+                else if (data.type === 'stop') stop(data.id);
+            });
+            parent.postMessage({ ready: true }, '*');
+        }
+    </script>
+</body>
+
+</html>
