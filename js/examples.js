@@ -398,8 +398,16 @@ var_dump(double("21"));
     { for: "echo \"Hi, I'm a PHP script!\";", variants: [
         ['The server decides', `<!DOCTYPE html>
 <body>
-    <?php $hour = (int) date('G'); ?>
-    <h1><?= $hour < 12 ? 'Good morning' : 'Good day' ?>!</h1>
+    <?php
+    $hour = (int) date('G');
+    $greeting = match (true) {
+        $hour < 4 => 'Good night',
+        $hour < 12 => 'Good morning',
+        $hour < 17 => 'Good day',
+        default => 'Good evening',
+    };
+    ?>
+    <h1><?= $greeting ?>!</h1>
     <p>Generated <?= date('Y-m-d H:i:s T') ?></p>
 </body>
 `],
