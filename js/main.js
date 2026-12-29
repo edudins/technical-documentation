@@ -1,6 +1,7 @@
 import { render } from './markdown.js';
 import { renderChart } from './charts.js';
 import { addPlaygrounds } from './playground.js';
+import { indexSection, addSearch } from './search.js';
 
 // The sections, in page order: one file each in content/.
 const SECTIONS = [
@@ -57,10 +58,13 @@ function followScroll(sections) {
 async function start() {
     const texts = await Promise.all(SECTIONS.map(load));
     let sources = 0;
+    const entries = [];
     const sections = texts.map((text) => {
         const section = document.createElement('section');
         section.className = 'main-section';
-        section.innerHTML = render(text, renderChart);
+        const html = render(text, renderChart);
+        section.innerHTML = html;
+        entries.push(...indexSection(html));
         const heading = section.querySelector('h2');
         section.dataset.id = heading.id;
 
@@ -77,6 +81,7 @@ async function start() {
     });
     main.append(...sections);
     addPlaygrounds(main);
+    addSearch(entries);
     // The page was empty when the browser looked for the #anchor, so look again.
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
     followScroll(sections);

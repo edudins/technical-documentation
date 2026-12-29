@@ -5,6 +5,7 @@ import { render, inline, slug } from '../js/markdown.js';
 import { highlightPhp } from '../js/highlight.js';
 import { renderChart, supportStatus } from '../js/charts.js';
 import { projectsPath } from '../js/back.js';
+import { indexSection, search, snippet } from '../js/search.js';
 import { EXAMPLES, examplesFor } from '../js/examples.js';
 
 const content = new URL('../content/', import.meta.url);
@@ -73,4 +74,17 @@ test('PHP only runs in a sandbox with no origin and no network', () => {
     assert.doesNotMatch(frame, /connect-src/);
     assert.match(frame, /self\.origin === 'null'/);
     for (const name of ['fetch', 'WebSocket', 'indexedDB']) assert.ok(frame.includes(`'${name}'`), name);
+});
+
+test('search finds headings before text, and needs every word', () => {
+    const entries = indexSection(render('## Types\n\nA `bool` is <small>.\n\n### Arrays\n\nAn ordered map of types.\n\nSource: x'));
+    assert.deepEqual(entries.map((e) => [e.id, e.section, e.text]), [
+        ['types', 'Types', 'A bool is <small>.'],
+        ['arrays', 'Types', 'An ordered map of types.'],
+    ]);
+    assert.deepEqual(search(entries, 'TYPES').map((e) => e.id), ['types', 'arrays']);
+    assert.deepEqual(search(entries, 'ordered  map').map((e) => e.id), ['arrays']);
+    assert.deepEqual(search(entries, 'ordered bool'), []);
+    assert.deepEqual(search(entries, '  '), []);
+    assert.equal(snippet(`${'a '.repeat(60)}needle`, 'needle'), `…${'a '.repeat(20)}needle`);
 });

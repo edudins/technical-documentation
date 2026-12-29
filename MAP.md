@@ -11,6 +11,7 @@
 | Sandbox the PHP runs in (frame, worker, network block) | `sandbox.html` |
 | Playground examples | `js/examples.js` |
 | PHP runtime (copied from php.net) | `vendor/php-wasm/` |
+| Search (Ctrl+K) | `js/search.js`, the dialog in `index.html` |
 | Markdown features | `js/markdown.js` |
 | Code colours | `js/highlight.js`, `tok-` rules in `style.css` |
 | Back button, page shell | `index.html` |
