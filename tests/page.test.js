@@ -4,6 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { render, inline, slug } from '../js/markdown.js';
 import { highlightPhp } from '../js/highlight.js';
 import { renderChart, supportStatus } from '../js/charts.js';
+import { projectsPath } from '../js/back.js';
 
 const content = new URL('../content/', import.meta.url);
 
@@ -44,4 +45,14 @@ test('every content file renders, starting with a unique heading', () => {
         return html.match(/^<h2 id="([^"]+)"/)[1];
     });
     assert.equal(new Set(ids).size, ids.length);
+});
+
+test('the back button follows the language of the portfolio page', () => {
+    const site = 'https://www.dudins.lv';
+    for (const path of ['/projects/', '/en/projects/', '/de/projects/', '/ru/projects/']) {
+        assert.equal(projectsPath(site + path, site), path);
+    }
+    assert.equal(projectsPath('https://example.com/en/projects/', site), null);
+    assert.equal(projectsPath(`${site}/technical-documentation/about.html`, site), null);
+    assert.equal(projectsPath('', site), null);
 });
