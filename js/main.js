@@ -67,6 +67,7 @@ async function start() {
         link.className = 'nav-link';
         link.href = `#${heading.id}`;
         link.textContent = heading.textContent;
+        link.title = link.textContent;
         item.append(link);
         list.append(item);
         if (footnote(section, sources + 1)) sources++;

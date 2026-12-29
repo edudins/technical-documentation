@@ -35,14 +35,29 @@ a:hover { color: var(--medium-magenta); }
 .back:hover, .menu-button:hover { background: var(--dark-grey); color: #fff; }
 .menu-button { display: none; }
 
-/* 4. sidebar */
-.navbar { position: fixed; top: var(--bar-height); bottom: 0; left: 0; width: var(--nav-width); overflow-y: auto; background: var(--light-blue); border-right: 1px solid var(--medium-blue); }
-.navbar__heading { margin: 0; padding: 1rem; border-bottom: 0.25rem solid var(--medium-blue); font-size: 1.35rem; font-weight: 500; }
+/* 4. sidebar, like the chapter menu of the php.net manual */
+.navbar {
+    position: fixed;
+    top: var(--bar-height);
+    bottom: 0;
+    left: 0;
+    width: var(--nav-width);
+    overflow-y: auto;
+    padding: 0 1.5rem 2rem;
+    color: #ccc;
+    /* A fine diagonal weave over the dark grey. */
+    background:
+        repeating-linear-gradient(45deg, transparent 0 3px, rgb(0 0 0 / 18%) 3px 4px),
+        repeating-linear-gradient(-45deg, transparent 0 3px, rgb(0 0 0 / 18%) 3px 4px),
+        var(--dark-grey);
+}
+.navbar__heading { margin: 0; padding: 1.25rem 0 1rem; border-bottom: 1px dotted #777; font-size: 1.5rem; line-height: 1.25; }
 .navbar__list { margin: 0; padding: 0; list-style: none; }
-.nav-link { display: block; padding: 0.5rem 1rem; border-left: 0.25rem solid transparent; color: var(--dark-grey); text-decoration: none; }
-.nav-link:hover, .nav-link[aria-current] { border-left-color: var(--dark-magenta); background: var(--card); }
-
-.navbar__about { border-top: 1px solid var(--medium-blue); }
+.nav-link { position: relative; display: block; padding: 0.35rem 0 0.35rem 1.1rem; border-bottom: 1px dotted #777; color: #ccc; text-decoration: none; }
+.nav-link:hover, .nav-link[aria-current] { border-bottom-color: var(--light-magenta); color: var(--light-magenta); }
+.nav-link:hover::before, .nav-link[aria-current]::before { content: "»" / ""; position: absolute; left: 0; }
+.nav-link[aria-current] { font-weight: 700; }
+.navbar__about { margin-top: 1.5rem; border-top: 1px dotted #777; }
 
 /* 5. text */
 .main { margin-left: var(--nav-width); padding: 1rem clamp(1rem, 4vw, 3rem) 4rem; }
