@@ -16,9 +16,16 @@ Made in December 2026 with Claude Code, an AI coding assistant, directed by Edga
 - the sections are Markdown files that the page reads and displays with plain JavaScript;
 - graphs show release support periods and usage figures;
 - footnotes name the source of each section;
+- the PHP examples can be edited and run in the browser, with extra playground examples;
 - links, colours, fonts and the layout on small screens have been renewed.
 
-The technical text is not written by AI. It belongs to its authors, named in the footnotes.
+The technical text is not written by AI. It belongs to its authors, named in the footnotes. The
+playground examples are the exception: they are code written with AI.
+
+### PHP in the browser
+
+The examples run on the [PHP](https://www.php.net/) build that php.net uses for its own "Run code"
+buttons, under the [PHP License](https://www.php.net/license/). Your code stays on your computer.
 
 ### PHP logo
 

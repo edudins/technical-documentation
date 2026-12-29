@@ -87,6 +87,24 @@ th, td { padding: 0.35rem 0.6rem; border: 1px solid var(--line); text-align: lef
 sup { font-size: 0.65em; }
 h2 sup { margin-left: 0.15rem; }
 
+/* 5b. playground: editable examples with their output underneath */
+.play { margin: 1rem 0; }
+.play__scroller { margin: 0; padding: 0; }
+.play__editor { display: grid; width: max-content; min-width: 100%; }
+/* The two layers must measure the same, or the caret drifts from the text. */
+.play__colours, .play__input { grid-area: 1 / 1; margin: 0; padding: 0.75rem 1rem; border: 0; font: 0.875rem/1.5rem var(--mono); letter-spacing: normal; tab-size: 4; white-space: pre; }
+.play__input { width: 100%; height: 100%; overflow: hidden; resize: none; background: transparent; color: transparent; caret-color: var(--dark-grey); }
+.play__input::selection { background: rgb(122 134 184 / 35%); }
+.play__scroller:focus-within { border-color: var(--dark-blue); }
+.play__bar, .play__examples { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0; }
+.play__button { padding: 0.2rem 0.7rem; border: 1px solid var(--medium-blue); border-radius: 0.25rem; background: var(--card); color: var(--dark-blue); font: inherit; font-size: 0.8125rem; cursor: pointer; }
+.play__button:hover, .play__button[aria-pressed="true"] { background: var(--dark-blue); color: #fff; }
+.play__note { flex-basis: 100%; margin: 0; color: var(--muted); font-size: 0.75rem; }
+.terminal { border-radius: 0.25rem; background: #222; color: #ddd; }
+.terminal__status { display: block; padding: 0.25rem 1rem; border-bottom: 1px solid #444; color: #aaa; font-size: 0.75rem; }
+.terminal__output { max-height: 20rem; margin: 0; padding: 0.6rem 1rem; overflow: auto; font: 0.875rem/1.5rem var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.play [hidden] { display: none; }
+
 /* 6. graphs */
 .chart { margin: 1.5rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: 0.25rem; background: var(--card); }
 .chart figcaption { display: flex; flex-direction: column; margin-bottom: 0.75rem; }

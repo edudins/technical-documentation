@@ -5,6 +5,7 @@ import { render, inline, slug } from '../js/markdown.js';
 import { highlightPhp } from '../js/highlight.js';
 import { renderChart, supportStatus } from '../js/charts.js';
 import { projectsPath } from '../js/back.js';
+import { EXAMPLES, examplesFor } from '../js/examples.js';
 
 const content = new URL('../content/', import.meta.url);
 
@@ -55,4 +56,11 @@ test('the back button follows the language of the portfolio page', () => {
     assert.equal(projectsPath('https://example.com/en/projects/', site), null);
     assert.equal(projectsPath(`${site}/technical-documentation/about.html`, site), null);
     assert.equal(projectsPath('', site), null);
+});
+
+test('every PHP snippet has its own playground examples', () => {
+    const snippets = readdirSync(content).flatMap((file) =>
+        [...readFileSync(new URL(file, content), 'utf8').replace(/\r/g, '').matchAll(/```php\n([\s\S]*?)\n```/g)].map((m) => m[1]));
+    for (const entry of EXAMPLES) assert.equal(snippets.filter((s) => s.includes(entry.for)).length, 1, entry.for);
+    for (const code of snippets) assert.ok(examplesFor(code).length, code.slice(0, 60));
 });

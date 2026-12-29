@@ -59,7 +59,8 @@ export function render(source, chart = () => '') {
             const body = takeWhile((l) => !l.startsWith('```')).join('\n');
             i++;
             if (language.startsWith('chart-')) out.push(chart(language.slice(6), body));
-            else out.push(`<pre class="code"><code>${language === 'php' ? highlightPhp(body) : escapeHtml(body)}</code></pre>`);
+            else if (language === 'php') out.push(`<pre class="code code--php"><code>${highlightPhp(body)}</code></pre>`);
+            else out.push(`<pre class="code"><code>${escapeHtml(body)}</code></pre>`);
         } else if (line.startsWith('> ')) {
             const body = takeWhile((l) => l.startsWith('>')).map((l) => l.replace(/^> ?/, ''));
             out.push(`<aside class="note">${render(body.join('\n'), chart)}</aside>`);

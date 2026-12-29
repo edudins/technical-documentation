@@ -1,5 +1,6 @@
 import { render } from './markdown.js';
 import { renderChart } from './charts.js';
+import { addPlaygrounds } from './playground.js';
 
 // The sections, in page order: one file each in content/.
 const SECTIONS = [
@@ -75,6 +76,7 @@ async function start() {
         return section;
     });
     main.append(...sections);
+    addPlaygrounds(main);
     // The page was empty when the browser looked for the #anchor, so look again.
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
     followScroll(sections);

@@ -7,6 +7,9 @@
 | Order of sections, a new section | `js/main.js` (`SECTIONS`) |
 | Graph data | ```` ```chart-bars ```` / ```` ```chart-support ```` blocks in `content/usage.md`; support dates come from `npm run fetch` |
 | Graph drawing | `js/charts.js` |
+| Editor, Run button, output window | `js/playground.js`, `js/runner.js`, `js/php-worker.js` |
+| Playground examples | `js/examples.js` |
+| PHP runtime (copied from php.net) | `vendor/php-wasm/` |
 | Markdown features | `js/markdown.js` |
 | Code colours | `js/highlight.js`, `tok-` rules in `style.css` |
 | Back button, page shell | `index.html` |

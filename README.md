@@ -3,6 +3,7 @@
 Live at https://www.dudins.lv/technical-documentation/.
 
 A PHP documentation page in plain HTML, CSS and JavaScript, with no libraries and no build step.
+The PHP examples run in the browser on the WebAssembly build in `vendor/php-wasm/`.
 The text is Markdown, copied word for word from php.net by `npm run fetch`; the page reads it in the
 browser and draws the graphs from it.
 
