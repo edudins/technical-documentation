@@ -10,10 +10,7 @@ export function projectsPath(referrer, origin) {
 }
 
 if (typeof document !== 'undefined') {
-    // Remembered for the tab, because moving to "About" and back changes the referrer.
-    const came = projectsPath(document.referrer, location.origin);
-    if (came) sessionStorage.setItem('back', came);
-    const path = sessionStorage.getItem('back');
+    const path = projectsPath(document.referrer, location.origin);
     const link = document.querySelector('[data-back]');
-    if (path && PROJECTS.test(path)) link.href = new URL(path, link.href).href;
+    if (path) link.href = new URL(path, link.href).href;
 }

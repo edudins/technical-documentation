@@ -59,12 +59,10 @@ a:hover { color: var(--medium-magenta); }
 .nav-link:hover, .nav-link[aria-current] { border-bottom-color: var(--light-magenta); color: var(--light-magenta); }
 .nav-link:hover::before, .nav-link[aria-current]::before { content: "»" / ""; position: absolute; left: 0; }
 .nav-link[aria-current] { font-weight: 700; }
-.navbar__about { margin-top: 1.5rem; border-top: 1px dotted #777; }
 
 /* 5. text */
 .main { margin-left: var(--nav-width); padding: 1rem clamp(1rem, 4vw, 3rem) 4rem; }
 .main-section { max-width: 48rem; }
-.main--single { margin: 0 auto; max-width: 54rem; }
 /* Hyphenation keeps the gaps between justified words small. Footnotes hold long addresses, so they stay left. */
 .main-section p:not(.footnote, .legend) { text-align: justify; hyphens: auto; }
 h2, h3 { font-weight: 500; line-height: 1.25; }

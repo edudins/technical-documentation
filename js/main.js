@@ -5,7 +5,7 @@ import { renderChart } from './charts.js';
 const SECTIONS = [
     'what-is-php', 'what-can-php-do', 'first-page', 'types',
     'compared', 'features', 'internals', 'new-in-8-6',
-    'releases', 'usage', 'authors', 'copyright', 'reference',
+    'releases', 'usage', 'authors', 'copyright', 'reference', 'about',
 ];
 
 const main = document.querySelector('#main-doc');

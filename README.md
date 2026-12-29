@@ -9,7 +9,7 @@ browser and draws the graphs from it.
 - Run: `npm start`, then open http://localhost:8137 (opening `index.html` from disk does not work).
 - Test: `npm test`.
 
-An exam application (freeCodeCamp, 2020) upgraded with the help of generative AI: see `about.html`.
+An exam application (freeCodeCamp, 2020) upgraded with the help of generative AI: see "About this project" at the end of the page.
 
 Text from the PHP manual is © the PHP Documentation Group,
 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
