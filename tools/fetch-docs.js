@@ -112,11 +112,17 @@ const need = (node, what) => {
     return node;
 };
 
+// The manual prints what some examples output. The page runs them instead, so that is left out.
+const OUTPUT_LEAD = /^(The above example (will|would) output|This will result in the following output|Output of the above example)[^\n]*:$/;
+
+const withoutOutput = (parts) => parts.filter((part, i) =>
+    !OUTPUT_LEAD.test(part) && !(OUTPUT_LEAD.test(parts[i - 1] ?? '') && part.startsWith('```')));
+
 function write(name, title, url, parts, from) {
     if (!parts.length) throw new Error(`${name}: no text found`);
     const links = [url].flat().map((u) => `[${u.replace('https://www.', '')}](${u})`).join(', ');
     const source = `Source: ${from}. Copied word for word from ${links} on ${TODAY}.`;
-    writeFileSync(new URL(`../content/${name}.md`, import.meta.url), `## ${title}\n\n${parts.join('\n\n')}\n\n${source}\n`);
+    writeFileSync(new URL(`../content/${name}.md`, import.meta.url), `## ${title}\n\n${withoutOutput(parts).join('\n\n')}\n\n${source}\n`);
     console.log(name, parts.length, 'blocks');
 }
 

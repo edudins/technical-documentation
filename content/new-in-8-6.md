@@ -52,17 +52,6 @@ enum Suit: string
 var_dump(Suit::Hearts);
 ```
 
-The above example will output:
-
-```text
-enum(Suit::Hearts) (2) {
-  ["suit"]=>
-  string(6) "Hearts"
-  ["symbol"]=>
-  string(1) "H"
-}
-```
-
 ### #[\Override] for class constants
 
 The [Override](https://www.php.net/manual/en/class.override.php) attribute can now be applied to class constants, including enum cases. As with methods and properties, a compile-time error is raised if no matching constant exists in a parent class or implemented interface.

@@ -36,20 +36,6 @@ PHP can be embedded within a normal HTML web page. That means inside your HTML d
 </html>
 ```
 
-This will result in the following output:
-
-```text
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>PHP Test</title>
-    </head>
-    <body>
-        <p>Hello World</p>
-    </body>
-</html>
-```
-
 This program is extremely simple and you really did not need to use PHP to create a page like this. All it does is display: `Hello World` using the PHP [echo](https://www.php.net/manual/en/function.echo.php) statement. Note that the file *does not need to be executable* or special in any way. The server finds out that this file needs to be interpreted by PHP because you used the ".php" extension, which the server is configured to pass on to PHP. Think of this as a normal HTML file which happens to have a set of special tags available to you that do a lot of interesting things.
 
 The point of the example is to show the special PHP tag format. In this example we used `<?php` to indicate the start of a PHP tag. Then we put the PHP statement and left PHP mode by adding the closing tag, `?>`. You may jump in and out of PHP mode in an HTML file like this anywhere you want. For more details, read the manual section on the [basic PHP syntax](https://www.php.net/manual/en/language.basic-syntax.php).

@@ -51,14 +51,6 @@ if (is_string($a_bool)) {
 ?>
 ```
 
-Output of the above example in PHP 8:
-
-```text
-bool
-string
-int(16)
-```
-
 > **Note**:
 > 
 > Prior to PHP 8.0.0, where the [get_debug_type()](https://www.php.net/manual/en/function.get-debug-type.php) is not available, the [gettype()](https://www.php.net/manual/en/function.gettype.php) function can be used instead. However, it doesn't use the canonical type names.

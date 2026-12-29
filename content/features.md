@@ -24,33 +24,6 @@ print_r($result);
 ?>
 ```
 
-The above example will output:
-
-```text
-Array
-(
-    [0] => P
-    [1] => H
-    [2] => P
-    [3] =>
-    [4] => R
-    [6] => C
-    [7] => K
-    [8] => S
-)
-Array
-(
-    [0] => P
-    [1] => H
-    [2] => P
-    [3] =>
-    [4] => R
-    [6] => C
-    [7] => K
-    [8] => S
-)
-```
-
 ### Virtual properties
 
 Virtual properties are properties that have no backing value. A property is virtual if neither its `get` nor `set` hook references the property itself using exact syntax. That is, a property named `$foo` whose hook contains `$this->foo` will be backed. But the following is not a backed property, and will error:
@@ -120,20 +93,6 @@ foreach (input_parser($input) as $id => $fields) {
     echo "    $fields[0]\n";
     echo "    $fields[1]\n";
 }
-```
-
-The above example will output:
-
-```text
-1:
-    PHP
-    Likes dollar signs
-2:
-    Python
-    Likes whitespace
-3:
-    Ruby
-    Likes blocks
 ```
 
 ### First class callable syntax

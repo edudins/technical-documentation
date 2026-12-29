@@ -88,3 +88,9 @@ test('search finds headings before text, and needs every word', () => {
     assert.deepEqual(search(entries, '  '), []);
     assert.equal(snippet(`${'a '.repeat(60)}needle`, 'needle'), `…${'a '.repeat(20)}needle`);
 });
+
+test('no printed output repeats what the examples show when run', () => {
+    for (const file of readdirSync(content)) {
+        assert.doesNotMatch(readFileSync(new URL(file, content), 'utf8'), /above example|following output|```text/i, file);
+    }
+});
