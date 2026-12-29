@@ -41,6 +41,10 @@
                             return {};
                         },
                     });
+                    // date() shows the visitor's time, not PHP's default, UTC. The file exists only in memory.
+                    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+                    php.FS.mkdirTree('/usr/local/lib');
+                    php.FS.writeFile('/usr/local/lib/php.ini', `date.timezone="${zone}"\n`);
                     const version = php.ccall('phpw_exec', 'string', ['string'], ['phpversion();']);
                     running = true;
                     php.ccall('phpw_run', null, ['string'], [`?>${code}`]);

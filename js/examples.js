@@ -400,7 +400,7 @@ var_dump(double("21"));
 <body>
     <?php $hour = (int) date('G'); ?>
     <h1><?= $hour < 12 ? 'Good morning' : 'Good day' ?>!</h1>
-    <p>Generated <?= date('Y-m-d H:i:s') ?> UTC</p>
+    <p>Generated <?= date('Y-m-d H:i:s T') ?></p>
 </body>
 `],
         ['A multiplication table', `<table>
