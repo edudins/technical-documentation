@@ -174,7 +174,3 @@ h2 sup { margin-left: 0.15rem; }
     .timeline__row { grid-template-columns: 6rem 1fr; }
     .timeline__axis > span:nth-child(even) { display: none; }
 }
-
-@media (max-width: 22.5rem) {
-    .back__long { display: none; }
-}

@@ -1,4 +1,4 @@
-// The portfolio exists in four languages; "Back to portfolio" returns to the one
+// The portfolio exists in four languages; the back button returns to the one
 // the visitor came from. Without that knowledge the link stays on the default, Latvian.
 const PROJECTS = /^\/(?:(?:en|de|ru)\/)?projects\/$/;
 
